@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Aether 2.0 — 预览</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0e14;color:#e6e9f0}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 20px}
+  h1{font-size:34px;margin:0 0 8px} .sub{color:#9aa4b2;margin:0 0 32px;line-height:1.6}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:#141926;border:1px solid #232b3d;border-radius:12px;padding:20px}
+  .card h2{font-size:18px;margin:0 0 8px} .card p{color:#9aa4b2;line-height:1.6;font-size:14px}
+  a.btn{display:inline-block;margin-top:12px;background:#3b82f6;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
+  a.btn.alt{background:#232b3d} .note{margin-top:28px;color:#7c8698;font-size:13px;line-height:1.7}
+  code{background:#1c2333;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Project Aether 2.0</h1>
+  <p class="sub">AI 原生 3D 游戏开发平台——自研 ECS 引擎、事务式命令管线、可视化脚本、AI 资产生成与世界构建、许可治理资产库。Phase 4 已收官（P4 PASS），Phase 5 进行中。</p>
+  <div class="cards">
+    <div class="card">
+      <h2>可玩演示（Player）</h2>
+      <p>独立运行时演示场景，可直接在浏览器里游玩：移动、交互、任务。点击画面后用 WASD 移动、鼠标转动视角。</p>
+      <a class="btn" href="./player/">打开演示</a>
+    </div>
+    <div class="card">
+      <h2>编辑器界面（Editor）</h2>
+      <p>引擎编辑器 UI 预览。完整功能需要本地后端（Core Host）——在线预览只能看界面，项目数据不会加载。本地运行见发布包。</p>
+      <a class="btn alt" href="./editor/">看编辑器界面</a>
+    </div>
+    <div class="card">
+      <h2>源码与发布包</h2>
+      <p>Apache-2.0 开源。发布包含 Player、Editor 与后端源码及启动脚本，本地解压即可运行完整引擎。</p>
+      <a class="btn alt" href="https://github.com/zhonglike/project-aether">GitHub 仓库</a>
+    </div>
+  </div>
+  <p class="note">说明：在线预览为静态构建（WebGL2）。GPU 性能与 Windows 原生验证仍在进行中（Phase 5），本页不构成性能证据。演示场景为引擎内置示例世界。</p>
+</div>
+</body>
+</html>
