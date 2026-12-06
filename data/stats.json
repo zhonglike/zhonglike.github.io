@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T15:40:43+08:00",
+  "updated_at": "2026-12-07T04:36:28+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 34,
     "orig_repos": 20,
     "forks": 13,
-    "stars": 29,
+    "stars": 30,
     "followers": 8,
     "following": 18,
     "login": "zhonglike",
@@ -25,7 +25,7 @@
       "C++": 1
     },
     "lang_bytes": {
-      "TypeScript": 4166239,
+      "TypeScript": 4168176,
       "JavaScript": 1366948,
       "Python": 638735,
       "HTML": 441153,
