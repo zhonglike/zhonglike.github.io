@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T04:34:44+08:00",
+  "updated_at": "2026-12-06T15:40:43+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 34,
@@ -7,7 +7,7 @@
     "forks": 13,
     "stars": 29,
     "followers": 8,
-    "following": 17,
+    "following": 18,
     "login": "zhonglike",
     "name": "G-zhonglike",
     "bio": "I enjoy using AI to create small applications, especially for Android and Windows platforms, to make life easier. I love the feeling! It makes me happy!",
