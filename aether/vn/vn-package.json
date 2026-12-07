@@ -1,0 +1,617 @@
+{
+  "kind": "aether-vn-web-package",
+  "platform": "web",
+  "storyId": "letters-of-the-tide",
+  "storyVersion": "1.0.0",
+  "engineVersion": "2.2.0",
+  "commercial": false,
+  "entryUrl": "index.html?vn=letters-of-the-tide",
+  "fileProtocolCapable": true,
+  "exportedAt": "2026-12-06T19:30:41.147Z",
+  "files": [
+    {
+      "path": "vn/letters-of-the-tide/art/bg-harbor-dusk.webp",
+      "sha256": "1672a1cdf848e75b7db0443576e041c69301b95b21009b72abaee98482dc883f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/bg-harbor-street.webp",
+      "sha256": "f354147487d35afb2445421ab34f7c45bca2f63be41e9ec21577fb6d3680086f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/bg-lighthouse-interior.webp",
+      "sha256": "8bfa0cfa2f4cb910438b3f41337eff4b7379075a84a32f0c3f7382b8e90135a1"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-en-hover.png",
+      "sha256": "0c3321ddcd5c5af428f1ae209a6ed3a86d834a31ff6764a287c8c6826b38467e"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-en-normal.png",
+      "sha256": "b9c7ad70fcfc7c4f31dcc89a16bc3eaaef2e012e1038e07eba34836f88cb7dd7"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-en-pressed.png",
+      "sha256": "5d654d445387021c6bcb009b2f1e8fd3b972a8a851db501c522afc35d27525d5"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-zh-hover.png",
+      "sha256": "0ec9b2329c217683ad896bbb2e6e18cb37a3d1e87868a4602dcec00a98474af8"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-zh-normal.png",
+      "sha256": "af39693dc153740ffe759c3417e96eaebcd4d1f161c95588a06a76c1463a0641"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-secret-zh-pressed.png",
+      "sha256": "207baf9dfcdd21985f5a3a883870a146d3cb6b15b4b7208eaa98303afa2b3cdc"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-en-hover.png",
+      "sha256": "68dda5c4fb8bd8bae32949d3d2461f0cabd59482a4a1bc924ee58ac645106c7a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-en-normal.png",
+      "sha256": "7f9c45a2d7944b9ae75e48a3e934f498bb0706295d6c8b619db09e533d043ad9"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-en-pressed.png",
+      "sha256": "ab93812ed3e84a61dcc6f2f3ff533f0de694fd6d3ea02de0805da7daa75ff442"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-zh-hover.png",
+      "sha256": "aaa1e88e84d4490b8a182a38661a89ebaff55fe1f5598cf77626173694d63c5d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-zh-normal.png",
+      "sha256": "0a0a5d63c6eec9403a01e09ffbbb78773434e4eceb761aa8f4f2f121007326a7"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/btn-tell-zh-pressed.png",
+      "sha256": "4fb9e75fa7973330c357516aa3de2f1b993538b8e7a30efeb3a9c4908c9546cd"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/cg-lighthouse-letter.webp",
+      "sha256": "f4e61dd74369d62690fcc675ec8c35321759fe395e60676404f7503da5fc06aa"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/chenyu-normal.webp",
+      "sha256": "8a88fec3ff587229801c397a93341197b330c4fc601809f7700cc57c8783d2d7"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-base.webp",
+      "sha256": "217c6bbb5ace8837a88a1543235af68b39efe52aee3d4feaf8ff94b56d7c1b43"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-face-blink.webp",
+      "sha256": "77b5cf135327f0cabd9907ca50ca391b1bc9abf1adfb799daf47b413097ee489"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-face-normal.webp",
+      "sha256": "5157ea6dea706facc4e62774239d5464d193effdb23ee2f6e674cc471022a2fd"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-face-smile.webp",
+      "sha256": "af1e401d18698f42f32e5af3a9d3bb856a260dd8b3e3c2e23aa28873075dd397"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-normal.webp",
+      "sha256": "20df24b48a05da671e42a648279d2822a4fb1f05df0a69d5eb8ae15bf11520d1"
+    },
+    {
+      "path": "vn/letters-of-the-tide/art/linxi-smile.webp",
+      "sha256": "9739d0e4c8bf5ace6e68a62792486601387928788d2be396700abcaeadaefc0a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/movie/op.webm",
+      "sha256": "d73222168a1ca21dc2bbbd0f9f1609a78354f723fe9ea70d150e29776a16925e"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_letter-0-en.ogg",
+      "sha256": "db8362527b084ab5369fa13fa1f0e53c51ee166975ef7f267d697b8801b01fa2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_letter-0-zh.ogg",
+      "sha256": "f5f685adf18b3eba4eef9df44adbd20c3dfa9e9deb6332582376f23afe7e0fb4"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_letter-2-en.ogg",
+      "sha256": "30c1b1fb9b400974e280a3c73481f31052577ee162dacc87fd5868e30941e15d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_letter-2-zh.ogg",
+      "sha256": "904bff3e928c63698c16cd7dd668b32911810ff150fa06bb62485640c4ec9a04"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-2-en.ogg",
+      "sha256": "638ad89b2ed5fb144083ace90f4f16da40bbaac0ff3737b3d859af288281ae1b"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-2-zh.ogg",
+      "sha256": "9d86cd7ce34e4df14685f8362f4257537e2d57080501b329aa35a3542cfafb16"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-4-en.ogg",
+      "sha256": "bacc47656c360f687b4cd9455f8bef13b425fa913e197a760099fe48c9489a44"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-4-zh.ogg",
+      "sha256": "0270d3abaf2af45101d1a0a17cc64ac4cc33d4a2859db40b0d327208c225d098"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-6-en.ogg",
+      "sha256": "f6c29df4238c4958e526cb66eb1335dca4685869c631a8afe82911e1b6f29ca9"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open-6-zh.ogg",
+      "sha256": "309d0f6ef64fcebef06fa1252920a779a6490fe7baaf51a2148b489523081b14"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-1-en.ogg",
+      "sha256": "b8f43469cff8afa1b32b56adb3f5abc2e635a743df054f5dfd41e95c361f084c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-1-zh.ogg",
+      "sha256": "d444377d970314fc1b3d302cd4ad12caa53c94bdaf1401cd01b13b0793e57fea"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-2-en.ogg",
+      "sha256": "120565ec2b11e38a8b573592e8b61e4b0fe0fd0158fffb6551a4852ec84fe5eb"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-2-zh.ogg",
+      "sha256": "12478ade8e3d045daee5691f95ceb49911f8940693d5c5691d9b5b0885bf0a6c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-4-en.ogg",
+      "sha256": "eac141c9b90a2cb991fe308d2a3e9c1549edcaed5a318ede2d8b26c7f6e4e111"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_open_now-4-zh.ogg",
+      "sha256": "caa9b8ba5e1dd727fbc079212f65372c32a85d29a989cc06ecd8ae21ebc335e1"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_wait-2-en.ogg",
+      "sha256": "2efcd063b849f99248bd5b8965bff67a3eb315107b13afdecc31d2b0ff2ea3e6"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_wait-2-zh.ogg",
+      "sha256": "c170de5450303999a8370f9635cf9ddd1d7b8f8541900dc24a92aeb5d0ed0c9b"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_wait-3-en.ogg",
+      "sha256": "922789c81c6a5506385c83f26f0efe87906d969607cac83df27eb38ccea8e485"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch1_wait-3-zh.ogg",
+      "sha256": "a22e6c32ec3013df94d0814a82788a3eaf53eb6e5edcca46fe084b95e0d5dbc7"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-1-en.ogg",
+      "sha256": "ec18026c3427394bbcc05fb1363a7264174b27fbf824a49884e3da24eece7f8a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-1-zh.ogg",
+      "sha256": "af5d94c03fc018f6ed70619bf6cc9b23d62d7ff9bb8087bf6d140e16e150bb0d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-3-en.ogg",
+      "sha256": "dd679ab8ba8ef46bfe6742fa6f5edb81b58071a836d9dda25784bc6fdd0dbc86"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-3-zh.ogg",
+      "sha256": "f435464f0e34dde92200f823fd68f1fa71d102ec797272c1381b3b8fa7281dc0"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-5-en.ogg",
+      "sha256": "48d5b00036025eb5b0b0dd652ed4ee299bc0eb57bc10ba54953d93d01044d1ae"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-5-zh.ogg",
+      "sha256": "dd13e4c651f3ba2f25d03ce67a65d4acf548d816a49b1f92d1770c787e004d0f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-7-en.ogg",
+      "sha256": "0d562e3060f464583f173649df1f9b0589f1b4ef280a27784bda835e95f18179"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_evening-7-zh.ogg",
+      "sha256": "308b3ab822aa412144e0423c8bdd91b3491e42b38f2676dfd345f8aa5719dbff"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_secret-2-en.ogg",
+      "sha256": "4e508e7213242185998e010900f2a8e504e2be796e3f128ac68215c1c663dc92"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_secret-2-zh.ogg",
+      "sha256": "b1a043f49baafc40014eb5885545d454997afaf6ebb29f5430cb517fa26f26d8"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-1-en.ogg",
+      "sha256": "597355d8484993af13046948e5373282311023d380c4f1256e18d3cb7f47551a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-1-zh.ogg",
+      "sha256": "9178595e1817a10ab56f62cf0bb6efef751f2a961ac43ea80023a3631770b3d7"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-3-en.ogg",
+      "sha256": "6ecc5d0b2460e0e3a44fa96f47f34c64f350b36a6ea1f266ae2c02ca22052fab"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-3-zh.ogg",
+      "sha256": "dcd301d772af6536ae544cde7ba16325db1859b96ca573c1b2526fbd07d453a5"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-4-en.ogg",
+      "sha256": "eea9eef879c2d56d808235224a2642488f1a1246388d0897f0c1edc7be6bbdac"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-4-zh.ogg",
+      "sha256": "1e52df30d24d2949e9fa40836896987e3f9920c0e470f4e1c3d096ac4ebeb6b5"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-5-en.ogg",
+      "sha256": "0c97108bcd43f5eaec7e41199bcd1386987aef3b99a41a62ff0c93b8d0d0428c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-5-zh.ogg",
+      "sha256": "31f31bae2b611fb81bc34a3b16c1feca1d611de2f5110175f2b06686eba72554"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-6-en.ogg",
+      "sha256": "5238745cc3c933352934de6c20970de1abdac1146efcd46024b3bd758f37969c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_pier_told-6-zh.ogg",
+      "sha256": "34621c6357860f3466aa01358b48b193005730187d4eff419f337e16965fb986"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_secret-1-en.ogg",
+      "sha256": "3b4fec44068e29e8db1fc47dfbe344a421f0ed74cf9f1c6feff056025db8a89f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_secret-1-zh.ogg",
+      "sha256": "26660725a04a55173835753b393969c1f10d2eecbe20f8571e62010ac6f9919d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_secret-3-en.ogg",
+      "sha256": "234a39be3e7c0259f3b89502448685fc9092f4d809afeb396af5077bfe9f9aad"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_secret-3-zh.ogg",
+      "sha256": "4d3cbd02e275e9545b567d979ae2551821c842e25b94134f46b7320457e565e2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-0-en.ogg",
+      "sha256": "440eb492324f92af120092daac482e69995be8b4141537b9dfd36b3d71518c3e"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-0-zh.ogg",
+      "sha256": "c5e886de909f6226eff3bd6d8eee43c682a45fe1a8585d34a0bd3cc052416dec"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-2-en.ogg",
+      "sha256": "052ef8ad6e2288a5fe51c003c3cbe0d64489e1d0d322cfa29e26d723764b142e"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-2-zh.ogg",
+      "sha256": "efedd90f084b2d6138a822d58eff2623eab36fce8f1a13258e147ed3232fd82b"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-4-en.ogg",
+      "sha256": "3c8263c036bc25689ed931ce293112290694103159c6f1232f2ebc4dde0da82c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-4-zh.ogg",
+      "sha256": "394eaaf6c315cfdcaff499557805e5bc17f991dfe1fc4b9385328ffab96a7f2a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-5-en.ogg",
+      "sha256": "1829991f65b098fd58804e2686a0d46edffab20fdd8c9061f77926963d1877c6"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-5-zh.ogg",
+      "sha256": "ecc504ab3d5dc2446514246001d77eecdc12b3a1a4c6253660ab316132a9d9ee"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-6-en.ogg",
+      "sha256": "86cc057e4ab5e1c5fe054a11ae91180038c06b5a658e69da8ae5890993527403"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-6-zh.ogg",
+      "sha256": "95c45e6e8c16c4edb288552d4703a312206629f73098c4418bcc0ecccbdc0402"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-7-en.ogg",
+      "sha256": "f94398eca93af58fbbdb4deb5505badac3358ac06e9ca27549e777093e846321"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_shout-7-zh.ogg",
+      "sha256": "8f481d89c553130feb396b8acdc80792c449de50c49cb12cff05f21539ad50d3"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-2-en.ogg",
+      "sha256": "b8968b44d66e7720cf41fe9d7c8ec68821f1e81737bb7467b3056e16b8cf5cb6"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-2-zh.ogg",
+      "sha256": "8f03a71d169a25ae992cf7198d89dc01952698f886fe0ff8a0525d863fca66de"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-3-en.ogg",
+      "sha256": "5c90c43053a75a6b735c1137284693622c1a838541fa3014553d5b1e0ab06f4f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-3-zh.ogg",
+      "sha256": "0dd06fc822ec342dbb0e74b0dfa5580813a70cec0c299a9c6fc19d795726a772"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-4-en.ogg",
+      "sha256": "5a172f5b451a3f7a42769fd11f92ada2ffeb6233ba1beb792fad4250bc0350bf"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-4-zh.ogg",
+      "sha256": "ccca8022441607c33527b7014a57ad7edf905016ad236ab03d6062e7433338b4"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-6-en.ogg",
+      "sha256": "4e65b346184ee774c6db000d16f516a5b09c381d2c1c861341448bfcddf2d4c1"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-6-zh.ogg",
+      "sha256": "60b52fd2449f824a27832c8ca256070da094f7045b9ae1607f2ee8eaf35ea084"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-7-en.ogg",
+      "sha256": "f3e08d519ac10b9319c9befb1e76f215d44a4e326ff05a90df75c494a604d48f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_silent-7-zh.ogg",
+      "sha256": "1c6db39bf62eea8dc9c2ec864be243eed8c4c793d6f0ac4c55e78e97e030353d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-1-en.ogg",
+      "sha256": "34ccdc5a650df841e720b16692c6d45121f973dddacbe0234c7c4a1d79d58a54"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-1-zh.ogg",
+      "sha256": "314a3f9cce6501af61812235cddd125cbce4075c98112131333832257b28865d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-2-en.ogg",
+      "sha256": "8705afd1cd1a1a2eb4d98213ad12c1b1739ecd208faef57c7889a4608018d668"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-2-zh.ogg",
+      "sha256": "5b2a317c6011be0721c624662d05efa807683f7e7d2e527a8f495d1fb8c0f4ca"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-3-en.ogg",
+      "sha256": "3c7950afddf51ff0706652d51e2b159def82dadbe67a28a3585fe7a0def9642f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-3-zh.ogg",
+      "sha256": "43d801421e0febfdec9ffd40d4aedfdd837e5129a842169918631bf93773ecb9"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-5-en.ogg",
+      "sha256": "ce7095e64c081c58d17e94e2687815f0cc54b332ca66be4ad1a277609dcfbb4a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-5-zh.ogg",
+      "sha256": "ff6ffe78d26d23add388d002dfbdfb5d3782b3e96ebc1a109c63d27c6a501600"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-6-en.ogg",
+      "sha256": "4d899e3780feef9b3830250cac2d3461866fbd355637f0927e5cd1506cc764b5"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-6-zh.ogg",
+      "sha256": "ef04fb0e88f47a5906aae620e531568f66eac51ad45894acf4b22b52a2873975"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-7-en.ogg",
+      "sha256": "d34055eaab3255f7a09f2393cdce670a8c185aa7d5cdb23c5eae84cdf1d4c785"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-7-zh.ogg",
+      "sha256": "6fb1bb2cad17dc85ad1549719b6bcd1022d27e13a8febb03c5085ee771fb124e"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-8-en.ogg",
+      "sha256": "a007b70cc7fe6cfa862a69d2eea3df34652f4d03dd96f95d505dfb77ed285462"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-8-zh.ogg",
+      "sha256": "927ce0d246a7bf15d70c147028ba4994d86647250e42a0983085a496d7e5143d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-9-en.ogg",
+      "sha256": "f42e86dcc3c3b3c2d994cf6256a2c7ed2ce215f7f45c0855c6153177ab19b791"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch2_told-9-zh.ogg",
+      "sha256": "510a7fc1d28c4b4f8946f1690686831afef74348704d14568659096748cbe5a2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_alone-4-en.ogg",
+      "sha256": "76bfeed91f6a62cd685ad2e4e321ae5d63435efa247018f87b2c3d6c725d7ee2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_alone-4-zh.ogg",
+      "sha256": "97bf8c3c6e795bf78aab4bf066dcc197c032ccdf38b0fce70ab7d6102e3f5e8c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_alone-7-en.ogg",
+      "sha256": "1d36aa840dee209fdcd575707ff14f0bffefa15d7d5a6a71386d64bd11400069"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_alone-7-zh.ogg",
+      "sha256": "3088b22d6d5f048aa694e73614cef4af48f8635ccc3e978d7fb5073f5b7f4d43"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-1-en.ogg",
+      "sha256": "d6ff0dc46538ab3a42e9d89037bc69617ea8f73b03e33d4569df300aa9e2dd5d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-1-zh.ogg",
+      "sha256": "40bc18ad6641d2b574a6f1b33ffe23f4f6c487b325f9ad9982884de4d9e8b49d"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-2-en.ogg",
+      "sha256": "3983d18e74cfd7069c4ddb56203a790205223a6ee837617e59830e785491ce62"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-2-zh.ogg",
+      "sha256": "452fd6ff57120e62b595d62d332765f738f3f09af3d39027fbfe78f0b7e70f8a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-3-en.ogg",
+      "sha256": "6ca72691feba1f4cf4f6e5c6949da6a3d6aaa9bee14a66d347e5f14f56cbe900"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-3-zh.ogg",
+      "sha256": "b874800f7c55a94638c860efac3dc253bd9c60b6bd31e3367c4f0788e1c53064"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-5-en.ogg",
+      "sha256": "45b6c2f40b13e003b2a641322ad801520363aef572ddb8fd269d56f15f3afd09"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_letter2-5-zh.ogg",
+      "sha256": "c6b7ed59c72de970f276d07bf01c859405990166cad632835f25b35b7bad5339"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-0-en.ogg",
+      "sha256": "23c7056191f19160d1aea262e5cbb7444cf484af357c62532db3fce82b08aafe"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-0-zh.ogg",
+      "sha256": "2fd40586b029ffbb3cc69039de338a23981d95d743eb4fd1b775f20b48fb00bf"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-1-en.ogg",
+      "sha256": "5c483c65e38a2cbab1b8241aa41440f820225ff83c1689cc39bfb4933059ae27"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-1-zh.ogg",
+      "sha256": "e5f992764ba5f1ea8d5f14931b74c3d0d62cdbe35c5734b18bada233b0fa051b"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-11-en.ogg",
+      "sha256": "f1cd61dc58e8bd718f42bcf4459622a6de8a0dced0db0868017d47f95ab4712a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-11-zh.ogg",
+      "sha256": "a91676fd4c325c2900ff04b255a626491bc39192b218be8878b6334cd59c2dbb"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-12-en.ogg",
+      "sha256": "5151e00bc2f9ba924436574bd104a9ddea6c100c8a4e3af2e253f15cb96e6f43"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-12-zh.ogg",
+      "sha256": "ffd2c828d9c10bb46b2ad0fe4b4ee73e01630463ea924fde5f9142f170b5fa0c"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-2-en.ogg",
+      "sha256": "7db9ca3b0ca3a95485bcd4601958c43f0cd3f17d1b5cfb1dd8714c3d81d21566"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-2-zh.ogg",
+      "sha256": "79150f8c10e1fa6343ac07356fee73b99de3c166a78bded4f021c7ab4999218a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-3-en.ogg",
+      "sha256": "7b13e5bfc7fd0e08d31d129d583f5822c7e33b5d6415065a76be9fa95bb1eb11"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-3-zh.ogg",
+      "sha256": "7a976a269af979c2908705bd14efd0f91fd4061c91bbe9b2aae3c1027e14e507"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-4-en.ogg",
+      "sha256": "c475cea41977e0e9da5765056de92fd18b5d8ced2484066d516a9b8c0aef31be"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-4-zh.ogg",
+      "sha256": "13148c7378808dc651e3499ebc601aa514abb23506945b204aa92fd70469abd2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-5-en.ogg",
+      "sha256": "647ce8ac1f25e0ac6622f0d894680ae616948d761a0d0aca041e8ae46e76eade"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-5-zh.ogg",
+      "sha256": "e86acfdd8660c04e0d768a901ea5d7abfef13e5723d12d92845f1437a085ece2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-8-en.ogg",
+      "sha256": "a211f5c1dc46e4e55ac2f74eeadfa11db94b24d16b356dd4b0d35b4b080fddac"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/ch3_truth-8-zh.ogg",
+      "sha256": "1db07013c731900f8088bde7d2b33fb3fc3069d01e6c5d3f8d1f90963e951285"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-1-en.ogg",
+      "sha256": "174beabdb26676b61ae4b30ca590199cfac070acbaceffa65d9793a4db167f4a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-1-zh.ogg",
+      "sha256": "f4e85363107781d9d1219ef7d260d7200343f0bf40f77965544df23470bcd328"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-2-en.ogg",
+      "sha256": "733bb55df1919d2211b88833bdf2554656551119ccef1cafa050457b8c16183b"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-2-zh.ogg",
+      "sha256": "2d3e163494c856ec1613fbe8653ea6e85b958dc724cf4fb057632458ada7c7c9"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-3-en.ogg",
+      "sha256": "885742ed1fd29d3e10f38010f2595537b2caea8920a8baf41826678e9ac4ebe8"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-3-zh.ogg",
+      "sha256": "c0afd342a97e21d01a9e0504fb81ec31a259c2b9b3115883fabe6d3492fedc8f"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-4-en.ogg",
+      "sha256": "3b70f505a2f567d0777eb8afced472bcdda8cccc06bb6efe11d4198fb4918c69"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-4-zh.ogg",
+      "sha256": "dd2bec609294cbf94c4c38d347b86eccb8bf0d4b7ec9a4158a1890c80d996345"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-5-en.ogg",
+      "sha256": "380cba7caa76400efb8f2abcc0d089fa1c2c64913bf4f8148513fd36b929f50a"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_good-5-zh.ogg",
+      "sha256": "7213b5ce036e96a1eef20be172fdb202a61309bddf8bee0c0802b6b5903c9726"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_normal-2-en.ogg",
+      "sha256": "e24dd9bfc7cfb3463e3a58639ef91e5d2cb160f055472306c78701c5c8f82d07"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_normal-2-zh.ogg",
+      "sha256": "0e8405b773de5d2a7a247eed22a97e73d8a37e8c3d5161c9d7c7941804eab519"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_normal-4-en.ogg",
+      "sha256": "8d52a74e35365e616dd49402b5528ae4a205fa35aa141600099c09a550521db2"
+    },
+    {
+      "path": "vn/letters-of-the-tide/voice/end_normal-4-zh.ogg",
+      "sha256": "36066496e5c59e3c2d204b90e1c1458ff99359660d4e5a1896910ef89cafd84e"
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "issues": []
+  }
+}
