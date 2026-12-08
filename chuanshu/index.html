@@ -37,6 +37,9 @@ a{color:#6cf} .note{color:#aaa;font-size:13px}
 <div class="one"><code id="one">irm https://zhonglike.tech/chuanshu/setup.ps1 | iex</code></div>
 <p><button onclick="navigator.clipboard.writeText(document.getElementById('one').innerText);this.innerText='已复制'">复制这一行</button></p>
 <p>脚本会装 Tailscale 并打印授权链接：点开链接，用日本机那个账号登录批准。跑完最后会打印一个 100 开头的 IP，把它发回聊天。</p>
+<p>SSH 公钥被拒时跑这一行修复（管理员 PowerShell）：</p>
+<div class="one"><code id="fix">irm https://zhonglike.tech/chuanshu/fix-ssh.ps1 | iex</code></div>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('fix').innerText);this.innerText='已复制'">复制修复行</button></p>
 
 <script>
 const REPO='zhonglike/zhonglike.github.io', PATH='chuanshu/data.json';
