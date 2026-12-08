@@ -32,6 +32,19 @@ a{color:#6cf} .note{color:#aaa;font-size:13px}
 <p><button class="gray" id="saveToken">保存到本设备</button><button class="gray" id="clearToken">清除本设备令牌</button></p>
 <p class="note">删除分两级：「删除」把条目移出页面；「彻底清除」重写仓库历史，旧提交里也找不到。重写后 GitHub 服务器可能短暂保留不可达对象，但公开访问不到。</p>
 
+<h2>本机电脑装 Tailscale（在自己电脑上执行）</h2>
+<p>自己电脑上右键 PowerShell → 以管理员身份运行，粘贴：</p>
+<pre id="local1">Invoke-WebRequest 'https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe' -OutFile "$env:TEMP\ts.exe" -UseBasicParsing
+Start-Process "$env:TEMP\ts.exe" -ArgumentList '/quiet','/norestart' -Wait
+&amp; "$env:ProgramFiles\Tailscale\tailscale.exe" up</pre>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('local1').innerText);this.innerText='已复制'">复制安装指令</button></p>
+<p>浏览器会弹出登录，用批准 tongyong 的同一个账号登录。登录完再粘这一段（映射 Z 盘 + 验证）：</p>
+<pre id="local2">&amp; "$env:ProgramFiles\Tailscale\tailscale.exe" status
+net use Z: \\tongyong\Share /user:zhonglike
+Test-NetConnection tongyong -Port 22</pre>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('local2').innerText);this.innerText='已复制'">复制映射指令</button></p>
+<p>net use 会问密码，输建服务器时设的那个。Test-NetConnection 显示 TcpTestSucceeded : True 就全通了。</p>
+
 <h2>tongyong 服务器配置（Tailscale + SSH + 共享）</h2>
 <p>在服务器桌面上：右键 PowerShell → 以管理员身份运行，粘贴这一行回车：</p>
 <div class="one"><code id="one">irm https://zhonglike.tech/chuanshu/setup.ps1 | iex</code></div>
