@@ -3,46 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>chuanshu - tongyong 配置</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>chuanshu - 传输</title>
 <style>
-body{background:#111;color:#eee;font-family:system-ui,sans-serif;margin:24px;line-height:1.6}
-h1{font-size:20px}
+body{background:#111;color:#eee;font-family:system-ui,sans-serif;margin:24px;line-height:1.6;max-width:860px}
+h1{font-size:20px} h2{font-size:16px;margin-top:32px}
 code,pre{font-family:Consolas,monospace}
-pre{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:16px;overflow-x:auto;font-size:13px}
+pre{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;white-space:pre-wrap;word-break:break-all}
+textarea{width:100%;box-sizing:border-box;background:#1c1c1c;color:#eee;border:1px solid #444;border-radius:8px;padding:12px;font-size:14px;min-height:110px}
+input[type=password]{width:100%;box-sizing:border-box;background:#1c1c1c;color:#eee;border:1px solid #444;border-radius:8px;padding:10px;font-size:13px}
+button{background:#2a6;color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:14px;margin:4px 4px 4px 0}
+button.danger{background:#a33} button.gray{background:#444}
+.msg{background:#1c1c1c;border:1px solid #333;border-radius:8px;padding:12px;margin:10px 0}
+.msg .time{color:#999;font-size:12px}
+.msg .text{white-space:pre-wrap;word-break:break-all;margin:8px 0;font-family:Consolas,monospace;font-size:13px}
 .one{background:#1c1c1c;border:1px solid #2a6;border-radius:8px;padding:16px;font-size:15px}
-button{background:#2a6;color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:14px}
-a{color:#6cf}
+a{color:#6cf} .note{color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
-<h1>tongyong 服务器配置（Tailscale + SSH + 共享）</h1>
+<h1>传输框</h1>
+<p class="note">所有人都能看、能复制。输入和删除需要你自己的 GitHub 令牌（只存在你这台设备的浏览器里，页面代码里没有令牌）。没有令牌时，把文字发到聊天里，Muse 代发代删。</p>
+<textarea id="input" placeholder="把要传输的文字粘贴到这里"></textarea>
+<p><button id="post">发送到传输框</button><button class="gray" id="refresh">刷新列表</button><span id="status"></span></p>
+<div id="list"></div>
+<h2>令牌（只需在每台设备填一次）</h2>
+<input type="password" id="token" placeholder="粘贴细粒度令牌（仅 zhonglike.github.io 仓库 Contents 读写）">
+<p><button class="gray" id="saveToken">保存到本设备</button><button class="gray" id="clearToken">清除本设备令牌</button></p>
+<p class="note">删除分两级：「删除」把条目移出页面；「彻底清除」重写仓库历史，旧提交里也找不到。重写后 GitHub 服务器可能短暂保留不可达对象，但公开访问不到。</p>
+
+<h2>tongyong 服务器配置（Tailscale + SSH + 共享）</h2>
 <p>在服务器桌面上：右键 PowerShell → 以管理员身份运行，粘贴这一行回车：</p>
 <div class="one"><code id="one">irm https://zhonglike.tech/chuanshu/setup.ps1 | iex</code></div>
 <p><button onclick="navigator.clipboard.writeText(document.getElementById('one').innerText);this.innerText='已复制'">复制这一行</button></p>
 <p>脚本会装 Tailscale 并打印授权链接：点开链接，用日本机那个账号登录批准。跑完最后会打印一个 100 开头的 IP，把它发回聊天。</p>
-<p>Tailscale 安装包直达：<a href="https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe">tailscale-setup-latest.exe</a></p>
-<p>脚本全文（也可以整段复制到管理员 PowerShell）：</p>
-<p><button onclick="navigator.clipboard.writeText(document.getElementById('full').innerText);this.innerText='已复制'">复制全文</button></p>
-<pre id="full"># tongyong setup: Tailscale + OpenSSH + share (run as Administrator)
-$ErrorActionPreference='Continue'
-Write-Host '== Step 1: install Tailscale =='
-Invoke-WebRequest 'https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe' -OutFile "$env:TEMP\ts.exe" -UseBasicParsing
-Start-Process "$env:TEMP\ts.exe" -ArgumentList '/quiet','/norestart' -Wait
-Write-Host '== Step 2: tailscale up (open the printed URL, log in, approve) =='
-&amp; "$env:ProgramFiles\Tailscale\tailscale.exe" up --hostname=tongyong --accept-dns=false
-Write-Host '== Step 3: OpenSSH + key + share =='
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
-Set-Service sshd -StartupType Automatic; Start-Service sshd
-New-Item -ItemType Directory -Path 'C:\ProgramData\ssh' -Force | Out-Null
-Set-Content 'C:\ProgramData\ssh\administrators_authorized_keys' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOwM3CiOrbwodFSaBlJqczvcDKIwDLKP6rIpH0UCf+jw hatch'
-icacls 'C:\ProgramData\ssh\administrators_authorized_keys' /inheritance:r /grant 'SYSTEM:F' /grant 'Administrators:F'
-New-NetFirewallRule -Name 'OpenSSH-Tailscale' -DisplayName 'OpenSSH-Tailscale' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -InterfaceAlias 'Tailscale' -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Path 'C:\Share' -Force | Out-Null
-New-SmbShare -Name 'Share' -Path 'C:\Share' -FullAccess 'zhonglike' -ErrorAction SilentlyContinue
-Set-NetConnectionProfile -InterfaceAlias 'Tailscale' -NetworkCategory Private
-Enable-NetFirewallRule -DisplayGroup 'File and Printer Sharing'
-Write-Host '== DONE. Send this IP back: =='
-&amp; "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
-Read-Host 'Press Enter to close'</pre>
+
+<script>
+const REPO='zhonglike/zhonglike.github.io', PATH='chuanshu/data.json';
+const $=id=>document.getElementById(id);
+const status=t=>{$('status').textContent=t};
+function token(){return localStorage.getItem('chuanshu_token')||''}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+async function api(path,opts={}){
+  const r=await fetch('https://api.github.com'+path,{...opts,headers:{'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json','Content-Type':'application/json'}});
+  if(!r.ok) throw new Error('GitHub API '+r.status);
+  return r.json();
+}
+async function getData(){
+  const f=await api('/repos/'+REPO+'/contents/'+PATH+'?ref=main');
+  return {sha:f.sha,data:JSON.parse(b64d(f.content))};
+}
+async function putData(data,sha,msg){
+  await api('/repos/'+REPO+'/contents/'+PATH,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(data,null,2)),sha,branch:'main'})});
+}
+function render(msgs){
+  const list=$('list'); list.textContent='';
+  if(!msgs.length){list.textContent='（暂无内容）';return}
+  for(const m of msgs){
+    const div=document.createElement('div'); div.className='msg';
+    const t=document.createElement('div'); t.className='time'; t.textContent=new Date(m.created).toLocaleString();
+    const x=document.createElement('div'); x.className='text'; x.textContent=m.text;
+    const cp=document.createElement('button'); cp.className='gray'; cp.textContent='复制';
+    cp.onclick=()=>{navigator.clipboard.writeText(m.text);cp.textContent='已复制'};
+    const del=document.createElement('button'); del.className='danger'; del.textContent='删除';
+    del.onclick=()=>removeMsg(m.id,false);
+    const purge=document.createElement('button'); purge.className='danger'; purge.textContent='彻底清除';
+    purge.onclick=()=>removeMsg(m.id,true);
+    div.append(t,x,cp,del,purge); list.append(div);
+  }
+}
+async function load(){
+  try{
+    const r=await fetch('data.json?t='+Date.now());
+    const d=await r.json(); render(d.messages||[]);
+  }catch(e){status('读取失败，稍后刷新')}
+}
+async function post(){
+  if(!token()){status('先在下面填令牌，或把文字发聊天让 Muse 代发');return}
+  const text=$('input').value.trim(); if(!text)return;
+  status('发送中…');
+  try{
+    const {sha,data}=await getData();
+    data.messages.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),text,created:new Date().toISOString()});
+    await putData(data,sha,'chuanshu: add message');
+    $('input').value=''; status('已发送（页面约1分钟后更新）'); setTimeout(load,3000);
+  }catch(e){status('发送失败：'+e.message)}
+}
+async function purgeHistory(){
+  const ref=await api('/repos/'+REPO+'/git/ref/heads/main');
+  const commit=await api('/repos/'+REPO+'/git/commits/'+ref.object.sha);
+  const tree=await api('/repos/'+REPO+'/git/trees/'+commit.tree.sha+'?recursive=1');
+  const entries=tree.tree.filter(e=>e.type==='blob').map(e=>({path:e.path,mode:e.mode,type:'blob',sha:e.sha}));
+  const nt=await api('/repos/'+REPO+'/git/trees',{method:'POST',body:JSON.stringify({tree:entries})});
+  const nc=await api('/repos/'+REPO+'/git/commits',{method:'POST',body:JSON.stringify({message:'chuanshu: purge history',tree:nt.sha,parents:[]})});
+  await api('/repos/'+REPO+'/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:true})});
+}
+async function removeMsg(id,purge){
+  if(!token()){status('删除需要令牌，或在聊天里让 Muse 删');return}
+  status(purge?'彻底清除中…':'删除中…');
+  try{
+    const {sha,data}=await getData();
+    data.messages=data.messages.filter(m=>m.id!==id);
+    await putData(data,sha,'chuanshu: delete message');
+    if(purge) await purgeHistory();
+    status(purge?'已彻底清除（历史已重写）':'已删除'); setTimeout(load,3000);
+  }catch(e){status('删除失败：'+e.message)}
+}
+$('post').onclick=post; $('refresh').onclick=load;
+$('saveToken').onclick=()=>{localStorage.setItem('chuanshu_token',$('token').value.trim());$('token').value='';status('令牌已存本设备')};
+$('clearToken').onclick=()=>{localStorage.removeItem('chuanshu_token');status('本设备令牌已清除')};
+load(); setInterval(load,30000);
+</script>
 </body>
 </html>
