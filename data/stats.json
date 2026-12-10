@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-10T11:11:24+08:00",
+  "updated_at": "2026-12-11T06:54:26+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 34,
     "orig_repos": 20,
     "forks": 13,
     "stars": 31,
-    "followers": 8,
+    "followers": 9,
     "following": 18,
     "login": "zhonglike",
     "name": "G-zhonglike",
@@ -34,7 +34,7 @@
       "Dart": 176677,
       "PowerShell": 87924
     },
-    "last_activity": "2026-12-07"
+    "last_activity": "2026-12-08"
   },
   "bilibili": {
     "uid": "3493271126935853",
