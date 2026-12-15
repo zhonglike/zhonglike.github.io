@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZLAIM-Chat 0.6B V1 · zhonglike</title>
+<meta name="description" content="ZLAIM-Chat 0.6B V1：能真实聊天的中文小模型 GGUF 下载，llama.cpp 本地运行。">
+<link rel="icon" href="data:,">
+<style>
+  :root{--bg:#ffffff;--fg:#111111;--muted:#666666;--line:#e5e5e5;--hover:#f5f5f5}
+  @media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--line:#262626;--hover:#161616}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:700;font-size:17px;letter-spacing:.02em}
+  .logo span{color:var(--muted);font-weight:400}
+  .nav nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav nav a:hover{color:var(--fg)}
+  .intro{padding:64px 0 48px}
+  .intro h1{font-size:38px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  .intro p{margin-top:16px;color:var(--muted);max-width:640px}
+  .links{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:9px 18px;border:1px solid var(--fg);border-radius:999px;font-size:14px}
+  .btn.solid{background:var(--fg);color:var(--bg)}
+  .btn:hover{opacity:.75}
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:20px;font-weight:700;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .plain p{color:var(--muted);max-width:700px}
+  .plain p+p{margin-top:12px}
+  .plain strong{color:var(--fg);font-weight:600}
+  .list{border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 10px;border-bottom:1px solid var(--line);border-radius:4px}
+  .row:hover{background:var(--hover)}
+  .row .name{font-weight:600;white-space:nowrap}
+  .row .desc{color:var(--muted);font-size:14px;text-align:right}
+  .row .arrow{color:var(--muted);margin-left:8px}
+  @media (max-width:560px){.row{flex-direction:column;gap:2px}.row .desc{text-align:left}.intro h1{font-size:30px}}
+  pre{background:var(--hover);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.6;margin-top:14px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .hash{font-size:12px;color:var(--muted);word-break:break-all;margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/">zhonglike<span>.tech</span></a>
+  <nav><a href="/#sites">网站</a><a href="/#games">游戏</a><a href="/#projects">项目</a><a href="https://github.com/zhonglike">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>ZLAIM-Chat 0.6B V1</h1>
+    <p>一个能真实聊天的中文小模型，GGUF 格式，下载到本地用 llama.cpp 直接跑。0.6B 参数，Q8_0 档 639MB，普通电脑 CPU 就能流畅对话。</p>
+    <div class="links">
+      <a class="btn solid" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF/resolve/main/zlaim-chat-0.6b-v1-Q8_0.gguf?download=true">下载 Q8_0（639MB，推荐）</a>
+      <a class="btn" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF/resolve/main/zlaim-chat-0.6b-v1-Q4_K_M.gguf?download=true">下载 Q4_K_M（397MB）</a>
+      <a class="btn" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1">safetensors 原版（1.19GB）</a>
+      <a class="btn" href="https://github.com/zhonglike/zlaim">GitHub 仓库</a>
+    </div>
+  </div>
+  <section class="plain">
+    <h2>它是什么</h2>
+    <p class="sub">来源如实标注。</p>
+    <p>底座是 <strong>Qwen/Qwen3-0.6B</strong>（Apache-2.0），本模型是它的 SFT 微调产物，<strong>不是从零自研权重</strong>。微调数据约 4.36 万条，来源逐个核过许可：BAAI/COIG、OpenAssistant/oasst2、smol-smoltalk、Tulu-3（过滤版）、中文 DeepSeek-R1 蒸馏集，外加自有人格/网络梗种子数据。没有用 GPT / Claude / Gemini 的输出做蒸馏。</p>
+    <p>训练只跑了 <strong>395 步（约 0.16 epoch）</strong>就被时长守卫停了，没跑满计划的 3 epoch。这是 V1 预览版，后续版本在训。</p>
+  </section>
+  <section class="plain">
+    <h2>能力边界</h2>
+    <p class="sub">先说清短板，再决定下不下。</p>
+    <p><strong>能：</strong>中文日常对话、情绪陪伴、简单指令（解释概念、列条目、改语气），知道自己叫 ZLAIM。</p>
+    <p><strong>弱：</strong>中文网络梗选择题 55/109 = <strong>50.5%</strong>，新梗（「老己」「不烧心」）不懂；幽默题容易变说教；偶有胡言乱语；回复可能带空的 think 前缀；会编造天气等实时信息——它没有联网检索。</p>
+  </section>
+  <section>
+    <h2>下载</h2>
+    <p class="sub">文件托管在 Hugging Face，点击直达下载。</p>
+    <div class="list">
+      <a class="row" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF/resolve/main/zlaim-chat-0.6b-v1-Q8_0.gguf?download=true"><span class="name">Q8_0</span><span class="desc">639MB · 接近无损 · 推荐自用<span class="arrow">↓</span></span></a>
+      <a class="row" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF/resolve/main/zlaim-chat-0.6b-v1-Q4_K_M.gguf?download=true"><span class="name">Q4_K_M</span><span class="desc">397MB · 更小更快 · 手机/低内存<span class="arrow">↓</span></span></a>
+      <a class="row" href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1"><span class="name">safetensors 原版</span><span class="desc">1.19GB · transformers 加载 · 含 tokenizer 全套<span class="arrow">→</span></span></a>
+    </div>
+    <p class="hash">SHA-256<br>Q8_0&nbsp;&nbsp;&nbsp;fdd923d6c7d2e14560b8f601ca7d9d21c8f962f91c64bc5a82dd390af8296d64<br>Q4_K_M&nbsp;e52fb6df6db63ae049bb274427069b60061d8e8c9edb52de25432aa2d4a6f40c</p>
+  </section>
+  <section class="plain">
+    <h2>怎么跑（Windows）</h2>
+    <p class="sub">llama.cpp 官方 CLI，约 29MB，免安装。</p>
+    <p>PowerShell 里执行（下 llama.cpp Vulkan 版并解压，核显也能加速）：</p>
+<pre><code>Invoke-WebRequest https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-win-vulkan-x64.zip -OutFile llama.zip
+Expand-Archive llama.zip -DestinationPath llama -Force
+cd llama
+.\llama-cli.exe -m ..\zlaim-chat-0.6b-v1-Q8_0.gguf -ngl 99</code></pre>
+    <p>新版 llama-cli 默认就是对话模式（旧的 <code>-cnv</code> 参数已删除），进去直接打字聊，Ctrl+C 退出。GGUF 文件路径按你实际放的位置改。也可以把 GGUF 拖进 LM Studio 图形界面使用。</p>
+  </section>
+  <section class="plain">
+    <h2>许可</h2>
+    <p>Apache-2.0，与底座 Qwen3-0.6B 一致。数据来源与许可明细见 <a href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF" style="text-decoration:underline">Hugging Face 模型卡</a>。</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 zhonglike · zhonglike.tech</span>
+  <span><a href="/">主页</a> · <a href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF">Hugging Face</a> · <a href="https://github.com/zhonglike/zlaim">GitHub</a></span>
+</div></footer>
+</body>
+</html>
