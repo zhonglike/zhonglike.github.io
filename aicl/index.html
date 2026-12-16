@@ -23,6 +23,11 @@
   ul { padding-left: 22px; }
   table { border-collapse: collapse; width: 100%; margin: 12px 0; }
   th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  .pin { border: 2px solid #111; border-radius: 8px; padding: 16px 18px; margin: 20px 0 6px; }
+  .pin h2 { border: none; padding: 0; margin: 0 0 8px; font-size: 21px; }
+  .pin textarea { width: 100%; min-height: 118px; font-family: Consolas, Menlo, monospace; font-size: 13.5px; line-height: 1.55; padding: 10px 12px; border: 1px solid #bbb; border-radius: 6px; background: #fafafa; color: #111; resize: vertical; }
+  .copybtn { margin-top: 8px; border: 1.5px solid #111; background: #111; color: #fff; padding: 7px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .copybtn:hover { opacity: .75; }
   footer { border-top: 1px solid #ddd; margin-top: 48px; padding-top: 18px; color: #666; font-size: 14px; }
 </style>
 </head>
@@ -31,6 +36,35 @@
   <h1>AICL</h1>
   <p class="tagline">AI-Native Universal Computing Language<br>从零独立研发的 AI 原生通用编程语言</p>
   <p class="version">当前版本 0.1.1 · Windows / Linux · 中英文与自然语言编程</p>
+
+  <section class="pin">
+    <h2>npm 安装（推荐）</h2>
+    <pre><code>npm install -g @zhonglike/aicl
+aicl run hello.aicl</code></pre>
+    <p>复制下面的 Markdown，粘贴到你的 README / 文档里即可：</p>
+    <textarea id="mdbox" readonly>## 安装 AICL
+
+```bash
+npm install -g @zhonglike/aicl
+aicl run hello.aicl
+```
+
+- npm: https://www.npmjs.com/package/@zhonglike/aicl
+- 官网: https://zhonglike.tech/aicl/
+- 教程: https://zhonglike.tech/aicl/tutorial.html
+- GitHub: https://github.com/zhonglike/aicl</textarea>
+    <button class="copybtn" id="copybtn" type="button">复制 Markdown</button>
+  </section>
+  <script>
+    document.getElementById('copybtn').addEventListener('click', async function () {
+      var box = document.getElementById('mdbox');
+      try { await navigator.clipboard.writeText(box.value); }
+      catch (e) { box.select(); document.execCommand('copy'); }
+      this.textContent = '已复制 ✓';
+      var btn = this;
+      setTimeout(function () { btn.textContent = '复制 Markdown'; }, 2000);
+    });
+  </script>
 
   <p>
     <a class="btn primary" href="https://github.com/zhonglike/aicl/releases/latest">下载 Windows 版</a>
@@ -59,10 +93,6 @@ LET ans = ASK "用一句话解释重力"</code></pre>
       （.aijs/.aicl 同一语言配置、高亮、补全、诊断、片段）</li>
     <li>Android / macOS：计划中，尚未验证（NOT VERIFIED）</li>
   </ul>
-
-  <h2>npm 安装</h2>
-  <pre><code>npm install -g @zhonglike/aicl
-aicl run hello.aicl</code></pre>
 
   <h2>教程与文档</h2>
   <ul>
