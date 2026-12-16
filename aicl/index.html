@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICL — AI-Native Universal Computing Language</title>
+<meta name="description" content="AICL 是从零独立研发的 AI 原生通用编程语言。.aijs 与 .aicl 完全等价，中英文与自然语言编程，AI 指令内置，默认 HIGH。">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0; color: #111; background: #fff; line-height: 1.7; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 72px; }
+  h1 { font-size: 52px; margin: 0; letter-spacing: 1px; }
+  .tagline { font-size: 19px; color: #333; margin: 8px 0 4px; }
+  .version { color: #666; font-size: 14px; }
+  h2 { font-size: 24px; border-top: 1px solid #ddd; padding-top: 26px; margin-top: 40px; }
+  a { color: #111; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: Consolas, Menlo, monospace; font-size: 0.95em; }
+  pre { background: #111; color: #f5f5f5; padding: 16px 18px; overflow-x: auto; border-radius: 6px; line-height: 1.6; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .btn { display: inline-block; border: 1.5px solid #111; padding: 9px 18px; margin: 6px 8px 6px 0; text-decoration: none; border-radius: 4px; font-weight: 600; }
+  .btn.primary { background: #111; color: #fff; }
+  .btn:hover { opacity: 0.75; }
+  ul { padding-left: 22px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  footer { border-top: 1px solid #ddd; margin-top: 48px; padding-top: 18px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AICL</h1>
+  <p class="tagline">AI-Native Universal Computing Language<br>从零独立研发的 AI 原生通用编程语言</p>
+  <p class="version">当前版本 0.1.1 · Windows / Linux · 中英文与自然语言编程</p>
+
+  <p>
+    <a class="btn primary" href="https://github.com/zhonglike/aicl/releases/latest">下载 Windows 版</a>
+    <a class="btn" href="tutorial.html">《入门到精通》在线预览</a>
+    <a class="btn" href="https://github.com/zhonglike/aicl">GitHub 源码</a>
+  </p>
+
+  <pre><code>PRINT "你好，AICL！"
+计算 三加四乘五
+LET ans = ASK "用一句话解释重力"</code></pre>
+
+  <h2>.aijs 与 .aicl 完全等价</h2>
+  <p><strong>这是 AICL 的最高优先级规范。</strong><code>.aijs</code> 和 <code>.aicl</code>
+  是完全相同的源码格式：同语法、同编译器、同运行时、同标准库、同 AI 接口、同语法高亮；
+  可以互相导入、混合使用；内容相同时编译产物逐字节一致；<strong>直接改扩展名就能用，
+  不需要转换</strong>。它们不是两种语言，也没有主次之分。</p>
+
+  <h2>下载</h2>
+  <ul>
+    <li><strong>Windows IDE 安装包</strong>（IDE + 编译器 + 运行时 + 示例 + 文档，用户级安装免管理员）：
+      <a href="https://github.com/zhonglike/aicl/releases/latest">GitHub Releases 最新版</a></li>
+    <li><strong>Windows 便携版</strong>（免安装 zip）：同上 Releases 页面</li>
+    <li><strong>Linux 版</strong>：同上 Releases 页面</li>
+    <li><strong>VS Code 扩展</strong> <code>aicl-vscode.vsix</code>：同上 Releases 页面下载后，
+      在 VS Code 中 Extensions → … → Install from VSIX 安装
+      （.aijs/.aicl 同一语言配置、高亮、补全、诊断、片段）</li>
+    <li>Android / macOS：计划中，尚未验证（NOT VERIFIED）</li>
+  </ul>
+
+  <h2>npm 安装</h2>
+  <pre><code>npm install -g @zhonglike/aicl
+aicl run hello.aicl</code></pre>
+
+  <h2>教程与文档</h2>
+  <ul>
+    <li><a href="tutorial.html"><strong>《AICL 入门到精通》在线预览</strong></a>
+      —— 17 章，零基础到进阶：变量函数、模块、自然语言、科学计算、AI 指令、联网、打包发布与综合实战</li>
+    <li><a href="https://github.com/zhonglike/aicl">GitHub 仓库</a>：源码、示例、完整文档、AI 专用开发文档（docs/AI/）、更新日志</li>
+  </ul>
+
+  <h2>AI 后端与默认 HIGH</h2>
+  <p>八条 AI 指令（THINK / ASK / SOLVE / PROVE / VERIFY / OPTIMIZE / DISCOVER /
+  BREAKTHROUGH）直接写在程序里。推理强度五档 LOW / MEDIUM / <strong>HIGH（默认）</strong> /
+  ULTRA / MAX。三类后端：</p>
+  <table>
+    <tr><th>后端</th><th>说明</th></tr>
+    <tr><td>API</td><td>云端 API（OpenAI 兼容），用户自备 Key、地址与模型名</td></tr>
+    <tr><td>LOCAL_O</td><td>本地模型服务适配（如 Ollama）</td></tr>
+    <tr><td>LOCAL_L</td><td>独立本地推理后端适配（本地服务或本地命令）</td></tr>
+  </table>
+  <p>基础编程不强制要求 API Key。AI 输出恒标注「AI 推测 · 未验证」，
+  不冒充已验证结论；BREAKTHROUGH 是深度探索（多策略、增预算、独立验证），
+  不宣称突破物理算力、模型或硬件限制。</p>
+
+  <h2>安全说明</h2>
+  <ul>
+    <li><strong>默认离线</strong>：只有显式执行 <code>NETWORK ON</code> 才能联网，权限独立管理。</li>
+    <li><strong>Key 只走环境变量</strong>（默认 <code>AICL_API_KEY</code>）：配置文件
+      <code>.aicmodel</code> 不存明文密钥；拒绝通过明文 HTTP 向非本地地址发送 Key。</li>
+    <li>不自动上传隐私或密钥；Token 用量与费用可用 <code>aicl stats</code> 查看，
+      相同请求命中本地缓存不重复花钱。</li>
+  </ul>
+
+  <footer>
+    AICL 0.1.1 · <a href="https://github.com/zhonglike/aicl">github.com/zhonglike/aicl</a> ·
+    <a href="tutorial.html">入门到精通</a> · zhonglike.tech/aicl（/aijs 自动跳转到本页）
+  </footer>
+</main>
+</body>
+</html>
