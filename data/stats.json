@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17T05:07:57+08:00",
+  "updated_at": "2026-12-17T13:58:15+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
-    "repos": 36,
-    "orig_repos": 22,
+    "repos": 38,
+    "orig_repos": 24,
     "forks": 13,
     "stars": 35,
     "followers": 9,
@@ -15,7 +15,7 @@
     "avatar": "https://avatars.githubusercontent.com/u/192965202?v=4",
     "languages": {
       "JavaScript": 7,
-      "Python": 4,
+      "Python": 6,
       "HTML": 3,
       "C++": 2,
       "Dart": 2,
@@ -26,13 +26,13 @@
     },
     "lang_bytes": {
       "TypeScript": 5859645,
-      "JavaScript": 1374271,
-      "Python": 751174,
-      "HTML": 493854,
-      "C++": 277037,
-      "CSS": 223154,
+      "JavaScript": 915400,
+      "Python": 428551,
+      "C++": 275641,
       "Rust": 207410,
-      "Dart": 176677
+      "Dart": 176677,
+      "HTML": 119326,
+      "PowerShell": 79922
     },
     "last_activity": "2026-12-08"
   },
