@@ -73,6 +73,14 @@
   .trow div{font-size:15px}
   .trow div span{display:block;color:var(--muted);font-size:14px}
 
+
+  details.row{cursor:pointer}
+  details.row summary{display:flex;justify-content:space-between;align-items:baseline;gap:24px;list-style:none}
+  details.row summary::-webkit-details-marker{display:none}
+  .choices{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0 4px}
+  .choices a{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px}
+  .choices a:hover{background:var(--hover)}
+  .row.static:hover{background:transparent}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a:hover{color:var(--fg)}
@@ -121,10 +129,29 @@
         <span class="name">Project Aether</span>
         <span class="desc">AI 原生游戏开发平台，编辑器与播放器在线体验<span class="arrow">→</span></span>
       </a>
-      <a class="row" href="https://zhonglike.tech/zlaim/">
-        <span class="name">ZLAIM-Chat 0.6B V1</span>
-        <span class="desc">能真实聊天的中文小模型，GGUF 本地运行下载<span class="arrow">→</span></span>
+      <details class="row">
+        <summary>
+          <span class="name">ZLAIM 0.6B</span>
+          <span class="desc">自研语言模型 · 0.6B 参数<span class="arrow">→</span></span>
+        </summary>
+        <div class="choices">
+          <a href="https://huggingface.co/zhonglike/ZLAIM-Chat-0.6B-V1-GGUF">Hugging Face</a>
+          <a href="https://github.com/zhonglike/zlaim">GitHub</a>
+          <a href="https://pavo.zhonglike.tech/">ChatPavo 在线聊</a>
+        </div>
+      </details>
+      <a class="row" href="https://pavo.zhonglike.tech/">
+        <span class="name">ChatPavo</span>
+        <span class="desc">模型聊天官网，打开即聊<span class="arrow">→</span></span>
       </a>
+      <a class="row" href="https://pavo.zhonglike.tech/">
+        <span class="name">MORROW 12B</span>
+        <span class="desc">统一多模态模型 · 12B 参数 · 200K 上下文<span class="arrow">→</span></span>
+      </a>
+      <div class="row static">
+        <span class="name">WEFTFORGE</span>
+        <span class="desc">原生 AI 游戏引擎 · 正在开发</span>
+      </div>
       <a class="row" href="https://zhonglike.tech/aicl/">
         <span class="name">AICL 编程语言</span>
         <span class="desc">AI 原生通用编程语言，.aijs/.aicl 完全等价，IDE 下载与入门到精通教程<span class="arrow">→</span></span>
