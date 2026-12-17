@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:14:34+08:00",
+  "updated_at": "2026-12-18T06:09:20+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 38,
@@ -25,13 +25,13 @@
       "Rust": 1
     },
     "lang_bytes": {
-      "TypeScript": 5859645,
+      "TypeScript": 8227196,
+      "Rust": 1898971,
       "JavaScript": 1374271,
-      "Python": 800136,
-      "HTML": 493854,
-      "C++": 285435,
+      "Python": 831345,
+      "HTML": 505400,
+      "C++": 286080,
       "CSS": 223154,
-      "Rust": 207410,
       "Dart": 176677
     },
     "last_activity": "2026-12-08"
@@ -62,7 +62,7 @@
     "unique_id": "32304602756",
     "name": "可爱的硬币1145",
     "works": 138,
-    "likes": "710",
+    "likes": "711",
     "fans": 60,
     "following": 700,
     "nickname": "可爱的硬币1145",
