@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-20T05:24:17+08:00",
+  "updated_at": "2026-12-20T13:09:54+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 38,
     "orig_repos": 24,
     "forks": 13,
     "stars": 35,
-    "followers": 8,
-    "following": 18,
+    "followers": 0,
+    "following": 0,
     "login": "zhonglike",
     "name": "G-zhonglike",
     "bio": "I enjoy using AI to create small applications, especially for Android and Windows platforms, to make life easier. I love the feeling! It makes me happy!",
@@ -25,12 +25,12 @@
       "Rust": 1
     },
     "lang_bytes": {
-      "TypeScript": 8230944,
+      "TypeScript": 8238289,
       "Rust": 1903598,
       "JavaScript": 1374271,
       "Python": 831345,
       "HTML": 505400,
-      "C++": 288153,
+      "C++": 290166,
       "CSS": 223154,
       "Dart": 176677
     },
