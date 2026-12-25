@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转码工具 · 字符编码转换与乱码修复</title>
+<meta name="description" content="UTF-8、UTF-16、GBK、GB18030、Big5、Shift_JIS 等字符编码互转与乱码修复，支持拖入文件转码，纯前端处理不上传。">
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --ink:#111111; --muted:#6b6b6b;
+    --line:#e2e2de; --line-strong:#111111; --soft:#f0f0ec; --warn:#8a5a00; --warn-bg:#fff6e0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"MiSans","小米兰亭","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  header{
+    background:#111; color:#fff; padding:26px 20px 22px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.04em}
+  header p{margin:6px 0 0;color:#c9c9c9;font-size:14px}
+  header .badge{
+    display:inline-block;margin-top:12px;padding:3px 10px;border:1px solid #444;border-radius:999px;
+    font-size:12px;color:#ddd;
+  }
+  main{padding:22px 0 40px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tabs button{
+    appearance:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+    padding:9px 22px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit;
+  }
+  .tabs button.active{background:#111;color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  .presets .lbl{font-size:13px;color:var(--muted);margin-right:2px}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:var(--soft);color:var(--ink);
+    padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--line-strong)}
+  .controls{
+    display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:14px;
+  }
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  select{
+    width:100%;padding:11px 12px;font-size:16px;font-family:inherit;color:var(--ink);
+    background:#fff;border:1px solid var(--line-strong);border-radius:10px;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+  }
+  #swapBtn{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:#111;color:#fff;
+    font-size:19px;cursor:pointer;line-height:1;
+  }
+  #swapBtn:hover{background:#333}
+  .boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+  .box:focus-within{border-color:var(--line-strong)}
+  .box-head{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:9px 14px;border-bottom:1px solid var(--line);background:var(--soft);
+    font-size:13px;color:var(--muted);
+  }
+  .box-head .acts{display:flex;gap:6px}
+  .mini{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:4px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  }
+  .mini:hover{border-color:var(--line-strong)}
+  .mini:disabled{opacity:.4;cursor:default}
+  textarea{
+    border:0;outline:0;resize:vertical;width:100%;min-height:190px;padding:14px;
+    font-size:17px;line-height:1.65;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  textarea[readonly]{background:#fcfcfa}
+  .explain{font-size:13.5px;color:var(--muted);margin:14px 2px 0}
+  .explain b{color:var(--ink);font-weight:600}
+  .stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .warn{
+    display:none;margin-top:12px;padding:10px 14px;border-radius:10px;
+    background:var(--warn-bg);color:var(--warn);font-size:13.5px;border:1px solid #ecd9a8;
+  }
+  .warn.show{display:block}
+  .hexbox{margin-top:14px}
+  .hexbox .lbl{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .hex{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;
+    background:#111;color:#e8e8e8;border-radius:10px;padding:12px 14px;word-break:break-all;
+    max-height:150px;overflow:auto;white-space:pre-wrap;
+  }
+  .drop{
+    border:2px dashed #bbb;border-radius:var(--radius);padding:44px 20px;text-align:center;
+    cursor:pointer;background:#fcfcfa;transition:border-color .15s,background .15s;
+  }
+  .drop:hover,.drop.over{border-color:#111;background:var(--soft)}
+  .drop .big{font-size:19px;font-weight:600}
+  .drop .small{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .fileinfo{display:none;margin-top:16px;font-size:14px}
+  .fileinfo.show{display:block}
+  .fileinfo .name{font-weight:600;word-break:break-all}
+  .progress{display:none;height:6px;background:var(--soft);border-radius:999px;margin-top:14px;overflow:hidden}
+  .progress.show{display:block}
+  .progress i{display:block;height:100%;width:0;background:#111;transition:width .15s}
+  .rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .primary{
+    appearance:none;border:1px solid #111;background:#111;color:#fff;padding:11px 26px;
+    border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit;
+  }
+  .primary:disabled{opacity:.35;cursor:default}
+  .ghost{
+    appearance:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+    padding:11px 22px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit;
+  }
+  .ghost:disabled{opacity:.35;cursor:default}
+  .status{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:20px}
+  footer{color:var(--muted);font-size:13px;padding:0 0 36px}
+  footer .wrap{border-top:1px solid var(--line);padding-top:16px}
+  .hidden{display:none!important}
+  @media (max-width:720px){
+    h1{font-size:24px}
+    .boxes{grid-template-columns:1fr}
+    .controls{grid-template-columns:1fr auto 1fr;gap:8px}
+    #swapBtn{width:40px;height:40px}
+    textarea{min-height:150px;font-size:16px}
+    .card{padding:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>转码工具</h1>
+    <p>字符编码互转 · 乱码修复 · 文件转码</p>
+    <span class="badge">纯前端处理，内容不上传服务器</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button id="tabText" class="active" type="button">文本转码</button>
+    <button id="tabFile" type="button">文件转码</button>
+  </div>
+
+  <!-- 文本模式 -->
+  <section id="panelText" class="card">
+    <div class="presets">
+      <span class="lbl">乱码修复预设：</span>
+      <button class="chip" type="button" data-preset="gbk|utf-8">UTF-8 被 GBK 误读</button>
+      <button class="chip" type="button" data-preset="utf-8|gbk">GBK 被 UTF-8 误读</button>
+      <button class="chip" type="button" data-preset="big5|utf-8">UTF-8 被 Big5 误读</button>
+      <button class="chip" type="button" data-preset="windows-1252|utf-8">UTF-8 被西欧编码误读</button>
+      <button class="chip" type="button" data-preset="gbk|utf-16le">UTF-16 被 GBK 误读</button>
+      <button class="chip" type="button" data-preset="gbk|shift_jis">Shift_JIS 被 GBK 误读</button>
+      <button class="chip" type="button" id="exampleBtn">填入示例乱码</button>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="srcEnc">源编码（左框文字现在被读成的编码）</label>
+        <select id="srcEnc"></select>
+      </div>
+      <button id="swapBtn" type="button" title="交换源/目标编码" aria-label="交换">⇄</button>
+      <div class="field">
+        <label for="dstEnc">目标编码（按这个编码重新读）</label>
+        <select id="dstEnc"></select>
+      </div>
+    </div>
+
+    <div class="boxes">
+      <div class="box">
+        <div class="box-head">
+          <span>输入 · <span id="inCount">0</span> 字</span>
+          <span class="acts">
+            <button class="mini" type="button" id="pasteBtn">粘贴</button>
+            <button class="mini" type="button" id="clearBtn">清空</button>
+          </span>
+        </div>
+        <textarea id="inText" placeholder="把乱码或要转码的文字粘贴到这里…" spellcheck="false"></textarea>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <span>结果 · <span id="outCount">0</span> 字</span>
+          <span class="acts">
+            <button class="mini" type="button" id="copyBtn">复制</button>
+            <button class="mini" type="button" id="dlTextBtn">下载结果文件</button>
+          </span>
+        </div>
+        <textarea id="outText" readonly placeholder="转码结果实时显示在这里" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <p class="explain" id="explainLine"></p>
+    <div class="stats">
+      <span>中间字节 <b id="statBytes">0</b></span>
+      <span>结果按目标编码存文件 <b id="statDstBytes">0</b> 字节</span>
+      <span>源编码无法表示的字符 <b id="statUnmap">0</b></span>
+      <span>结果中的 � <b id="statRepl">0</b></span>
+    </div>
+    <div class="warn" id="textWarn"></div>
+    <div class="hexbox">
+      <div class="lbl">中间字节 Hex（左框文字按源编码还原出的原始字节）</div>
+      <div class="hex" id="hexOut">—</div>
+    </div>
+    <div class="status" id="textStatus"></div>
+  </section>
+
+  <!-- 文件模式 -->
+  <section id="panelFile" class="card hidden">
+    <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="选择或拖入文件">
+      <div class="big">拖入文件，或点击选择</div>
+      <div class="small">txt / srt / csv / 代码等文本文件 · 在你浏览器里处理，不上传</div>
+    </div>
+    <input type="file" id="fileInput" class="hidden">
+
+    <div class="fileinfo" id="fileInfo">
+      <div><span class="name" id="fileName"></span> · <span id="fileSize"></span></div>
+      <div class="status" id="detectInfo"></div>
+    </div>
+
+    <div class="controls" style="margin-top:18px">
+      <div class="field">
+        <label for="fileSrcEnc">文件源编码</label>
+        <select id="fileSrcEnc"></select>
+      </div>
+      <button id="fileSwapBtn" type="button" title="交换源/目标编码" aria-label="交换"
+        style="width:44px;height:44px;border-radius:50%;border:1px solid #111;background:#111;color:#fff;font-size:19px;cursor:pointer">⇄</button>
+      <div class="field">
+        <label for="fileDstEnc">转成目标编码</label>
+        <select id="fileDstEnc"></select>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head"><span>预览（按源编码读出的文字）</span><span id="previewInfo"></span></div>
+      <textarea id="filePreview" readonly placeholder="选择文件后在这里预览" spellcheck="false"></textarea>
+    </div>
+
+    <div class="warn" id="fileWarn"></div>
+    <div class="progress" id="fileProgress"><i></i></div>
+    <div class="rowbtns">
+      <button class="primary" type="button" id="dlFileBtn" disabled>下载转码后文件</button>
+      <button class="ghost" type="button" id="copyPreviewBtn" disabled>复制预览文字</button>
+    </div>
+    <div class="status" id="fileStatus"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    支持 UTF-8、UTF-16LE/BE、GBK、GB18030、Big5、Shift_JIS、EUC-KR、Windows-1252、ISO-8859-1。
+    目标编码表示不了的字符会变成 ? 并明确计数提示，不会悄悄丢字。
+    已经被 � 替换掉的乱码丢了原始字节，任何工具都救不回来。
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============ 编码核心（纯前端） ============ */
+const ENCODINGS = [
+  ["utf-8","UTF-8"],
+  ["utf-16le","UTF-16LE"],
+  ["utf-16be","UTF-16BE"],
+  ["gbk","GBK"],
+  ["gb18030","GB18030"],
+  ["big5","Big5（繁体）"],
+  ["shift_jis","Shift_JIS（日文）"],
+  ["euc-kr","EUC-KR（韩文）"],
+  ["windows-1252","Windows-1252（西欧）"],
+  ["iso-8859-1","ISO-8859-1（拉丁1）"],
+];
+const ENC_LABEL = Object.fromEntries(ENCODINGS);
+const yieldFrame = () => new Promise(r => setTimeout(r, 0));
+
+function decodeBytes(bytes, enc){
+  if(enc === "iso-8859-1"){
+    let s = "";
+    const CH = 32768;
+    for(let i = 0; i < bytes.length; i += CH){
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return s;
+  }
+  return new TextDecoder(enc).decode(bytes);
+}
+
+/* 反查表：用 TextDecoder 把该编码所有合法字节序列解一遍，建 字符 -> 字节 映射并缓存 */
+const reverseMaps = new Map();
+function buildReverseMap(enc){
+  if(reverseMaps.has(enc)) return reverseMaps.get(enc);
+  const map = new Map();
+  const dec = new TextDecoder(enc, {fatal:true});
+  const trySeq = (seq) => {
+    let s;
+    try{ s = dec.decode(new Uint8Array(seq)); }catch(e){ return; }
+    if(s.length === 1 && s !== "\uFFFD" && !map.has(s)) map.set(s, seq.slice());
+  };
+  const dbl = (leads, trails) => {
+    for(const lead of leads) for(const trail of trails){
+      if(trail === 0x7F) continue;
+      trySeq([lead, trail]);
+    }
+  };
+  const range = (a,b) => { const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; };
+  if(enc === "gbk" || enc === "gb18030"){
+    trySeq([0x80]); /* € */
+    dbl(range(0x81,0xFE), range(0x40,0xFE));
+  }else if(enc === "big5"){
+    dbl(range(0x81,0xFE), range(0x40,0x7E).concat(range(0xA1,0xFE)));
+  }else if(enc === "shift_jis"){
+    for(let b=0xA1;b<=0xDF;b++) trySeq([b]); /* 半角片假名 */
+    dbl(range(0x81,0x9F).concat(range(0xE0,0xFC)),
+        range(0x40,0x7E).concat(range(0x80,0xFC)));
+  }else if(enc === "euc-kr"){
+    dbl(range(0x81,0xFE), range(0x41,0xFE));
+  }else if(enc === "windows-1252"){
+    for(let b=0x80;b<=0xFF;b++) trySeq([b]);
+  }
+  reverseMaps.set(enc, map);
+  return map;
+}
+
+/* GB18030 四字节：双字节表里没有的字符，扫描四字节序列空间反查（分片不卡死） */
+const gb18030Cache = new Map();
+async function gb18030FourByte(needCps, onProgress){
+  const dec = new TextDecoder("gb18030");
+  const found = new Map();
+  const need = new Set(needCps.filter(cp => !gb18030Cache.has(cp)));
+  for(const cp of needCps) if(gb18030Cache.has(cp)) found.set(cp, gb18030Cache.get(cp));
+  const TOTAL = 126*10*126*10;
+  for(let i = 0; i < TOTAL && need.size; i++){
+    let n = i;
+    const b4 = 0x30 + (n % 10); n = Math.floor(n/10);
+    const b3 = 0x81 + (n % 126); n = Math.floor(n/126);
+    const b2 = 0x30 + (n % 10);
+    const b1 = 0x81 + Math.floor(n/10);
+    const t = dec.decode(new Uint8Array([b1,b2,b3,b4]));
+    const cp = t.codePointAt(0);
+    if(need.has(cp)){
+      const seq = [b1,b2,b3,b4];
+      found.set(cp, seq); gb18030Cache.set(cp, seq); need.delete(cp);
+    }
+    if(i % 120000 === 119999){
+      if(onProgress) onProgress(i / TOTAL);
+      await yieldFrame();
+    }
+  }
+  return found;
+}
+
+/* 把文字编码成目标编码字节。无法映射 -> '?' 并计数，绝不静默丢字 */
+async function encodeText(text, enc, onProgress){
+  if(enc === "utf-8"){
+    return {bytes:new TextEncoder().encode(text), unmappable:0, unmappableChars:[]};
+  }
+  if(enc === "utf-16le" || enc === "utf-16be"){
+    const le = enc === "utf-16le";
+    const out = new Uint8Array(text.length * 2);
+    for(let i = 0; i < text.length; i++){
+      const c = text.charCodeAt(i);
+      out[i*2]   = le ? (c & 0xFF) : (c >> 8);
+      out[i*2+1] = le ? (c >> 8)   : (c & 0xFF);
+    }
+    return {bytes:out, unmappable:0, unmappableChars:[]};
+  }
+  if(enc === "iso-8859-1"){
+    const out = []; let un = 0; const unChars = new Set();
+    for(const ch of text){
+      const cp = ch.codePointAt(0);
+      if(cp <= 0xFF) out.push(cp);
+      else { out.push(0x3F); un++; unChars.add(ch); }
+    }
+    return {bytes:new Uint8Array(out), unmappable:un, unmappableChars:[...unChars]};
+  }
+  const map = buildReverseMap(enc);
+  /* GB18030 先收集双字节表外字符，四字节反查 */
+  let four = new Map();
+  if(enc === "gb18030"){
+    const missing = new Set();
+    for(const ch of text){
+      const cp = ch.codePointAt(0);
+      if(cp >= 0x80 && !map.has(ch)) missing.add(cp);
+    }
+    if(missing.size) four = await gb18030FourByte([...missing], onProgress);
+  }
+  const chunks = []; let total = 0, un = 0; const unChars = new Set();
+  let buf = [];
+  const flush = () => { if(buf.length){ chunks.push(new Uint8Array(buf)); total += buf.length; buf = []; } };
+  let idx = 0;
+  for(const ch of text){
+    const cp = ch.codePointAt(0);
+    if(cp < 0x80){ buf.push(cp); }
+    else if(map.has(ch)){ for(const b of map.get(ch)) buf.push(b); }
+    else if(four.has(cp)){ for(const b of four.get(cp)) buf.push(b); }
+    else { buf.push(0x3F); un++; unChars.add(ch); }
+    if(buf.length >= 65536) flush();
+    if(onProgress && (++idx % 200000 === 0)){
+      onProgress(idx / Math.max(1, text.length));
+      await yieldFrame();
+    }
+  }
+  flush();
+  const bytes = new Uint8Array(total);
+  let off = 0;
+  for(const c of chunks){ bytes.set(c, off); off += c.length; }
+  return {bytes, unmappable:un, unmappableChars:[...unChars]};
+}
+
+function countRepl(s){ let n = 0; for(const ch of s) if(ch === "\uFFFD") n++; return n; }
+function hexDump(bytes, limit){
+  const n = Math.min(bytes.length, limit || 4096);
+  const parts = [];
+  for(let i = 0; i < n; i++) parts.push(bytes[i].toString(16).padStart(2,"0").toUpperCase());
+  let s = parts.join(" ");
+  if(bytes.length > n) s += " …（共 " + bytes.length + " 字节，只显示前 " + n + "）";
+  return s || "—";
+}
+function fmtSize(n){
+  if(n < 1024) return n + " B";
+  if(n < 1024*1024) return (n/1024).toFixed(1) + " KB";
+  return (n/1024/1024).toFixed(2) + " MB";
+}
+
+/* 编码自动探测：BOM + 严格 UTF-8 + UTF-16 空字节模式 + 候选评分 */
+function detectEncoding(bytes){
+  if(bytes.length >= 3 && bytes[0]===0xEF && bytes[1]===0xBB && bytes[2]===0xBF)
+    return {enc:"utf-8", why:"检测到 UTF-8 BOM"};
+  if(bytes.length >= 2 && bytes[0]===0xFF && bytes[1]===0xFE)
+    return {enc:"utf-16le", why:"检测到 UTF-16LE BOM"};
+  if(bytes.length >= 2 && bytes[0]===0xFE && bytes[1]===0xFF)
+    return {enc:"utf-16be", why:"检测到 UTF-16BE BOM"};
+  const sample = bytes.subarray(0, Math.min(bytes.length, 65536));
+  /* UTF-16 无 BOM：奇偶位空字节占比 */
+  if(sample.length >= 100){
+    let evenZero = 0, oddZero = 0, pairs = Math.floor(sample.length/2);
+    for(let i = 0; i < pairs; i++){
+      if(sample[i*2] === 0) evenZero++;
+      if(sample[i*2+1] === 0) oddZero++;
+    }
+    if(oddZero / pairs > 0.3 && evenZero / pairs < 0.05)
+      return {enc:"utf-16le", why:"空字节模式像 UTF-16LE（无 BOM）"};
+    if(evenZero / pairs > 0.3 && oddZero / pairs < 0.05)
+      return {enc:"utf-16be", why:"空字节模式像 UTF-16BE（无 BOM）"};
+  }
+  try{
+    new TextDecoder("utf-8", {fatal:true}).decode(sample);
+    const hasNonAscii = sample.some(b => b >= 0x80);
+    return {enc:"utf-8", why: hasNonAscii ? "严格校验通过，是合法 UTF-8" : "纯 ASCII，UTF-8 兼容"};
+  }catch(e){ /* 不是 UTF-8，继续猜 */ }
+  const candidates = ["gb18030","big5","shift_jis","euc-kr","windows-1252"];
+  /* 高频汉字（简+繁）：正确解码会命中很多，错编码解出的生僻字命中不了 */
+  const COMMON_HAN = new Set("的一是了不在有个人这上中大为来我到出要以时和地们可下得于之用年行过家十对生能而子那得于着下自之年过发后作里用道行所然家种事成方多经么去法学如都同现当没动面起看定天分还进好小部其些主样理心她本前开但因只从想实日军者意无力它与长把机十民第公此已工使情明性知全三又关点正业外将两高间由问很最重并物手应战向头文体政美相见被利什二等产或新己制身果加西斯月话合回特代内信表化老给世位次度门任常先海通教儿原东声提立及比员解水名真论处走义各入几口认条平系气题活尔更别打女变四神总何电数安少报才结反受目太量再感建务做接必场件计管期市直德资命山金指克许统区保至队形社便空决治展马科司五基眼书非则听白却界达光放强即像难且权思王象完设式色路记南品住告类求据程北边死张该交规万取拉格望觉术领共确传师观清今切院让识候带导争运笑飞风步改收根干造言联持组每济车亲极林服快办议往元英士证近失转夫令准布始呢存未远叫台单影具罗字爱击流备兵连调深商算质团集百需价花党华城石级整府离况今该研判");
+  let best = null;
+  for(const enc of candidates){
+    const t = decodeBytes(sample, enc);
+    let score = -countRepl(t) * 20;
+    for(const ch of t){
+      const cp = ch.codePointAt(0);
+      if(COMMON_HAN.has(ch)) score += 6;
+      else if(cp >= 0x4E00 && cp <= 0x9FFF) score += 1;             /* 汉字 */
+      else if(cp >= 0x3040 && cp <= 0x30FF) score += (enc==="shift_jis" ? 4 : -1); /* 假名 */
+      else if(cp >= 0xAC00 && cp <= 0xD7A3) score += (enc==="euc-kr" ? 3 : -1);    /* 谚文 */
+      else if(cp >= 0xFF61 && cp <= 0xFF9F) score -= 2;             /* 半角片假名多半猜错 */
+      else if(cp >= 0xE000 && cp <= 0xF8FF) score -= 3;             /* 私用区多半猜错 */
+      else if(cp < 0x20 && cp !== 0x0A && cp !== 0x0D && cp !== 0x09) score -= 5;
+    }
+    if(!best || score > best.score) best = {enc, score};
+  }
+  return {enc:best.enc, why:"启发式猜测为 " + ENC_LABEL[best.enc] + "，不对就手动改源编码"};
+}
+
+/* ============ 界面 ============ */
+const $ = id => document.getElementById(id);
+function fillEncSelect(sel, def){
+  sel.innerHTML = "";
+  for(const [id,label] of ENCODINGS){
+    const o = document.createElement("option");
+    o.value = id; o.textContent = label;
+    if(id === def) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+fillEncSelect($("srcEnc"), "gbk");
+fillEncSelect($("dstEnc"), "utf-8");
+fillEncSelect($("fileDstEnc"), "utf-8");
+(function(){
+  const sel = $("fileSrcEnc");
+  const auto = document.createElement("option");
+  auto.value = "auto"; auto.textContent = "自动探测";
+  sel.appendChild(auto);
+  for(const [id,label] of ENCODINGS){
+    const o = document.createElement("option");
+    o.value = id; o.textContent = label;
+    sel.appendChild(o);
+  }
+  sel.value = "auto";
+})();
+
+/* 页签 */
+function showTab(file){
+  $("panelText").classList.toggle("hidden", file);
+  $("panelFile").classList.toggle("hidden", !file);
+  $("tabText").classList.toggle("active", !file);
+  $("tabFile").classList.toggle("active", file);
+}
+$("tabText").addEventListener("click", () => showTab(false));
+$("tabFile").addEventListener("click", () => showTab(true));
+
+/* ---- 文本模式 ---- */
+let textSeq = 0;
+async function convertText(){
+  const seq = ++textSeq;
+  const src = $("srcEnc").value, dst = $("dstEnc").value;
+  const input = $("inText").value;
+  $("inCount").textContent = [...input].length;
+  $("explainLine").innerHTML =
+    "操作：左框文字按 <b>" + ENC_LABEL[src] + "</b> 还原成原始字节，再按 <b>" +
+    ENC_LABEL[dst] + "</b> 重新读出来。" +
+    (src !== dst ? "乱码修复就选「乱码被读成的编码 → 本来应该是的编码」。" : "源和目标相同，结果不变。");
+  if(!input){
+    $("outText").value = ""; $("outCount").textContent = "0";
+    $("statBytes").textContent = "0"; $("statDstBytes").textContent = "0";
+    $("statUnmap").textContent = "0"; $("statRepl").textContent = "0";
+    $("hexOut").textContent = "—"; $("textWarn").classList.remove("show");
+    $("textStatus").textContent = "";
+    return;
+  }
+  $("textStatus").textContent = "转码中…";
+  await yieldFrame();
+  const enc1 = await encodeText(input, src);
+  if(seq !== textSeq) return;
+  const output = decodeBytes(enc1.bytes, dst);
+  const enc2 = await encodeText(output, dst);
+  if(seq !== textSeq) return;
+  $("outText").value = output;
+  $("outCount").textContent = [...output].length;
+  $("statBytes").textContent = enc1.bytes.length;
+  $("statDstBytes").textContent = enc2.bytes.length;
+  $("statUnmap").textContent = enc1.unmappable;
+  $("statRepl").textContent = countRepl(output);
+  $("hexOut").textContent = hexDump(enc1.bytes);
+  const warns = [];
+  if(enc1.unmappable)
+    warns.push("左框有 " + enc1.unmappable + " 个字符 " + ENC_LABEL[src] +
+      " 表示不了（" + enc1.unmappableChars.slice(0,12).join(" ") + "），已用 ? 代替——说明源编码可能选错了。");
+  if(countRepl(output))
+    warns.push("结果里有 " + countRepl(output) + " 个 �，说明这些字节按 " + ENC_LABEL[dst] +
+      " 读不通，目标编码可能选错，或原始字节已经丢了。");
+  const w = $("textWarn");
+  w.textContent = warns.join(" ");
+  w.classList.toggle("show", warns.length > 0);
+  $("textStatus").textContent = "";
+}
+let debounce = null;
+$("inText").addEventListener("input", () => {
+  clearTimeout(debounce); debounce = setTimeout(convertText, 120);
+});
+$("srcEnc").addEventListener("change", convertText);
+$("dstEnc").addEventListener("change", convertText);
+$("swapBtn").addEventListener("click", () => {
+  const s = $("srcEnc").value;
+  $("srcEnc").value = $("dstEnc").value;
+  $("dstEnc").value = s;
+  if($("outText").value) $("inText").value = $("outText").value;
+  convertText();
+});
+document.querySelectorAll("[data-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [s,d] = btn.dataset.preset.split("|");
+    $("srcEnc").value = s; $("dstEnc").value = d;
+    convertText();
+  });
+});
+$("exampleBtn").addEventListener("click", () => {
+  $("srcEnc").value = "gbk"; $("dstEnc").value = "utf-8";
+  $("inText").value = "鍦ㄥ仛澶у洓";
+  convertText();
+});
+$("clearBtn").addEventListener("click", () => { $("inText").value = ""; convertText(); $("inText").focus(); });
+$("pasteBtn").addEventListener("click", async () => {
+  try{
+    $("inText").value = await navigator.clipboard.readText();
+    convertText();
+  }catch(e){
+    $("textStatus").textContent = "浏览器不让直接读剪贴板，在左框里按 Ctrl+V 粘贴吧。";
+    $("inText").focus();
+  }
+});
+$("copyBtn").addEventListener("click", async () => {
+  if(!$("outText").value) return;
+  try{
+    await navigator.clipboard.writeText($("outText").value);
+    $("textStatus").textContent = "结果已复制。";
+  }catch(e){
+    $("outText").select(); document.execCommand("copy");
+    $("textStatus").textContent = "结果已复制。";
+  }
+});
+function downloadBlob(bytes, filename){
+  const blob = new Blob([bytes], {type:"application/octet-stream"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("dlTextBtn").addEventListener("click", async () => {
+  const output = $("outText").value;
+  if(!output) return;
+  const dst = $("dstEnc").value;
+  const {bytes, unmappable} = await encodeText(output, dst);
+  downloadBlob(bytes, "转码结果." + dst + ".txt");
+  $("textStatus").textContent = "已下载（" + ENC_LABEL[dst] + " 编码，" + bytes.length + " 字节）" +
+    (unmappable ? "，其中 " + unmappable + " 个字符该编码表示不了，已用 ? 代替。" : "。");
+});
+
+/* ---- 文件模式 ---- */
+let curFile = null;      /* {name, bytes:Uint8Array} */
+let curText = "";        /* 按源编码读出的全文 */
+let fileSeq = 0;
+
+async function loadFile(file){
+  if(!file) return;
+  const seq = ++fileSeq;
+  $("fileStatus").textContent = "读取文件中…";
+  const buf = await file.arrayBuffer();
+  if(seq !== fileSeq) return;
+  curFile = {name:file.name, bytes:new Uint8Array(buf)};
+  $("fileName").textContent = file.name;
+  $("fileSize").textContent = fmtSize(file.size);
+  $("fileInfo").classList.add("show");
+  const det = detectEncoding(curFile.bytes);
+  $("detectInfo").textContent = "自动探测：" + ENC_LABEL[det.enc] + "（" + det.why + "）";
+  if($("fileSrcEnc").value === "auto") $("fileSrcEnc").dataset.detected = det.enc;
+  await refreshFilePreview();
+}
+function fileSrc(){
+  const v = $("fileSrcEnc").value;
+  return v === "auto" ? ($("fileSrcEnc").dataset.detected || "utf-8") : v;
+}
+async function refreshFilePreview(){
+  if(!curFile) return;
+  const seq = ++fileSeq;
+  const src = fileSrc();
+  $("fileStatus").textContent = "按 " + ENC_LABEL[src] + " 解码中…";
+  await yieldFrame();
+  /* 分块解码，大文件不卡死 */
+  let text = "";
+  if(src === "iso-8859-1"){
+    text = decodeBytes(curFile.bytes, src);
+  }else{
+    const dec = new TextDecoder(src);
+    const CH = 1024*1024;
+    for(let i = 0; i < curFile.bytes.length; i += CH){
+      text += dec.decode(curFile.bytes.subarray(i, i + CH), {stream:true});
+      if(i % (CH*8) === 0){
+        setProgress(i / curFile.bytes.length);
+        await yieldFrame();
+        if(seq !== fileSeq) return;
+      }
+    }
+    text += dec.decode();
+  }
+  if(seq !== fileSeq) return;
+  curText = text;
+  const LIMIT = 30000;
+  $("filePreview").value = text.slice(0, LIMIT);
+  $("previewInfo").textContent = [...text].length + " 字" +
+    (text.length > LIMIT ? "（只预览前 " + LIMIT + " 字，下载是全文）" : "");
+  const repl = countRepl(text);
+  const w = $("fileWarn");
+  if(repl){
+    w.textContent = "按 " + ENC_LABEL[src] + " 读出 " + repl +
+      " 个 �，源编码可能选错了，换一个试试，预览读顺了再下载。";
+    w.classList.add("show");
+  }else w.classList.remove("show");
+  $("dlFileBtn").disabled = false;
+  $("copyPreviewBtn").disabled = false;
+  setProgress(0, true);
+  $("fileStatus").textContent = "预览就绪，选好目标编码点下载。";
+}
+function setProgress(ratio, hide){
+  const bar = $("fileProgress");
+  bar.classList.toggle("show", !hide && ratio > 0 && ratio < 1);
+  bar.querySelector("i").style.width = Math.round(ratio * 100) + "%";
+}
+$("dropZone").addEventListener("click", () => $("fileInput").click());
+$("dropZone").addEventListener("keydown", e => {
+  if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("fileInput").click(); }
+});
+$("fileInput").addEventListener("change", e => loadFile(e.target.files[0]));
+["dragenter","dragover"].forEach(ev =>
+  $("dropZone").addEventListener(ev, e => { e.preventDefault(); $("dropZone").classList.add("over"); }));
+["dragleave","drop"].forEach(ev =>
+  $("dropZone").addEventListener(ev, e => { e.preventDefault(); $("dropZone").classList.remove("over"); }));
+$("dropZone").addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => e.preventDefault());
+$("fileSrcEnc").addEventListener("change", refreshFilePreview);
+$("fileSwapBtn").addEventListener("click", () => {
+  const src = fileSrc();
+  $("fileSrcEnc").value = $("fileDstEnc").value;
+  $("fileDstEnc").value = src;
+  refreshFilePreview();
+});
+$("copyPreviewBtn").addEventListener("click", async () => {
+  try{
+    await navigator.clipboard.writeText(curText);
+    $("fileStatus").textContent = "全文已复制。";
+  }catch(e){ $("fileStatus").textContent = "复制失败，文字太长时浏览器可能拒绝。"; }
+});
+$("dlFileBtn").addEventListener("click", async () => {
+  if(!curFile) return;
+  const dst = $("fileDstEnc").value;
+  $("dlFileBtn").disabled = true;
+  $("fileStatus").textContent = "按 " + ENC_LABEL[dst] + " 编码中…";
+  await yieldFrame();
+  const {bytes, unmappable, unmappableChars} = await encodeText(curText, dst, r => setProgress(r));
+  setProgress(0, true);
+  const dot = curFile.name.lastIndexOf(".");
+  const outName = dot > 0
+    ? curFile.name.slice(0, dot) + "." + dst + curFile.name.slice(dot)
+    : curFile.name + "." + dst;
+  downloadBlob(bytes, outName);
+  $("dlFileBtn").disabled = false;
+  $("fileStatus").textContent = "已下载 " + outName + "（" + fmtSize(bytes.length) + "）" +
+    (unmappable
+      ? "。注意：" + unmappable + " 个字符 " + ENC_LABEL[dst] + " 表示不了（" +
+        unmappableChars.slice(0,12).join(" ") + "），已用 ? 代替。"
+      : "，全部字符都能表示。");
+});
+
+convertText();
+</script>
+</body>
+</html>
