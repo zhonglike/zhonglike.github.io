@@ -413,13 +413,10 @@ async function encodeText(text, enc, onProgress){
 }
 
 function countRepl(s){ let n = 0; for(const ch of s) if(ch === "\uFFFD") n++; return n; }
-function hexDump(bytes, limit){
-  const n = Math.min(bytes.length, limit || 4096);
+function hexDump(bytes){
   const parts = [];
-  for(let i = 0; i < n; i++) parts.push(bytes[i].toString(16).padStart(2,"0").toUpperCase());
-  let s = parts.join(" ");
-  if(bytes.length > n) s += " …（共 " + bytes.length + " 字节，只显示前 " + n + "）";
-  return s || "—";
+  for(let i = 0; i < bytes.length; i++) parts.push(bytes[i].toString(16).padStart(2,"0").toUpperCase());
+  return parts.join(" ") || "—";
 }
 function fmtSize(n){
   if(n < 1024) return n + " B";
