@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:01:21+08:00",
+  "updated_at": "2026-12-30T14:38:18+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 44,
@@ -25,14 +25,14 @@
       "Rust": 1
     },
     "lang_bytes": {
-      "C++": 73309024,
+      "C++": 75360596,
       "C": 9994312,
-      "TypeScript": 8282351,
-      "Python": 4713298,
+      "TypeScript": 8288403,
+      "Python": 4723236,
       "Rust": 1903598,
       "JavaScript": 1374271,
       "HTML": 574315,
-      "CMake": 552073
+      "CMake": 570217
     },
     "last_activity": "2026-12-23"
   },
