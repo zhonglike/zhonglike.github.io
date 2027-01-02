@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T03:55:41+08:00",
+  "updated_at": "2027-01-02T14:32:23+08:00",
   "note": "由 GitHub Actions 定时刷新；页面加载时读取，失败则回退到 HTML 内的静态兜底值。",
   "github": {
     "repos": 44,
@@ -25,16 +25,16 @@
       "Rust": 1
     },
     "lang_bytes": {
-      "C++": 86493518,
+      "C++": 87575604,
       "C": 9994312,
-      "TypeScript": 8299222,
-      "Python": 4777830,
+      "TypeScript": 8303183,
+      "Python": 4783212,
       "Rust": 1903598,
-      "JavaScript": 1235911,
-      "CMake": 673461,
-      "HTML": 544285
+      "JavaScript": 1374271,
+      "CMake": 683860,
+      "HTML": 574315
     },
-    "last_activity": "2026-12-31"
+    "last_activity": "2027-01-02"
   },
   "bilibili": {
     "uid": "3493271126935853",
